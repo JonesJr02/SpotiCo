@@ -1,178 +1,37 @@
-.hero {
-  background-image: url('background.jpg');
-  /* rest stays the same */
-}
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SpotiCo | About</title>
-  <link rel="stylesheet" href="style.css" />
-  <script defer src="script.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpotiCo</title>
+<style>
+    body { margin: 0; font-family: Arial, sans-serif; transition: background 0.3s, color 0.3s; }
+    body.light { background: #f0f0f0; color: #000; }
+    body.dark { background: #121212; color: #fff; }
+    header { text-align: center; padding: 2rem; }
+    button { padding: 10px 20px; font-size: 16px; cursor: pointer; margin: 10px; }
+    iframe { display: block; margin: 20px auto; border: none; }
+</style>
 </head>
-<body>
-  <header>
+<body class="light">
+<header>
     <h1>SpotiCo</h1>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <button id="theme-toggle">🌙</button>
-    </nav>
-  </header>
+    <p>Hip Hop & Clean Rap</p>
+    <button onclick="toggleTheme()">Toggle Dark/Light Mode</button>
+</header>
 
-  <main>
-    <section class="about">
-      <h2>About SpotiCo</h2>
-      <p>
-        SpotiCo blends old-school hip-hop energy with clean, modern rap. 
-        Inspired by legends like Eminem, 50 Cent, Snoop Dogg, and Dr. Dre, 
-        SpotiCo brings that classic flow with a fresh twist. 
-        Always lyrical. Always real.
-      </p>
+<h2 style="text-align:center;">Listen on Spotify</h2>
+<iframe src="https://open.spotify.com/embed/track/AXJrr9EPYXb" width="300" height="80" allow="encrypted-media"></iframe>
 
-      <div class="socials">
-        <a href="https://spotify.link/AXJrr9EPYXb" target="_blank">Spotify</a>
-        <a href="https://on.soundcloud.com/q5xNTUgLqKhmYEaRBt" target="_blank">SoundCloud</a>
-        <a href="https://pinterest.com" target="_blank">Pinterest</a>
-      </div>
-    </section>
-  </main>
+<h2 style="text-align:center;">Listen on SoundCloud</h2>
+<iframe width="300" height="166" scrolling="no" frameborder="no" allow="autoplay" 
+src="https://w.soundcloud.com/player/?url=https%3A//on.soundcloud.com/q5xNTUgLqKhmYEaRBt"></iframe>
 
-  <footer>
-    <p>© 2025 SpotiCo • All rights reserved</p>
-  </footer>
+<script>
+function toggleTheme() {
+    document.body.classList.toggle('dark');
+    document.body.classList.toggle('light');
+}
+</script>
 </body>
 </html>
-
-
-:root {
-  --bg-color: #fff;
-  --text-color: #000;
-  --accent: #1db954;
-}
-
-[data-theme="dark"] {
-  --bg-color: #121212;
-  --text-color: #f0f0f0;
-  --accent: #1db954;
-}
-
-body {
-  font-family: "Poppins", sans-serif;
-  background-color: var(--bg-color);
-  color: var(--text-color);
-  margin: 0;
-  transition: background 0.3s, color 0.3s;
-}
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 2rem;
-  background: var(--accent);
-  color: white;
-}
-
-nav a {
-  color: white;
-  margin-right: 1rem;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-nav button {
-  background: none;
-  border: none;
-  color: white;
-  cursor: pointer;
-  font-size: 1.2rem;
-}
-
-.hero {
-  text-align: center;
-  margin: 3rem auto;
-  padding: 5rem 2rem;
-  background-image: url('https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1950&q=80');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  color: white;
-  border-radius: 8px;
-  position: relative;
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 0;
-  border-radius: 8px;
-}
-
-.hero * {
-  position: relative;
-  z-index: 1;
-}
-
-[data-theme="light"] .hero::before {
-  background: rgba(255, 255, 255, 0.3);
-  color: black;
-}
-
-.hero h2 {
-  font-size: 2.5rem;
-  margin-bottom: 1rem;
-}
-
-.hero p {
-  font-size: 1.2rem;
-  opacity: 0.9;
-}
-
-.music {
-  padding: 2rem;
-  max-width: 800px;
-  margin: auto;
-}
-
-.music iframe {
-  margin-top: 1rem;
-  border-radius: 8px;
-}
-
-.about {
-  max-width: 700px;
-  margin: 3rem auto;
-  text-align: center;
-}
-
-.socials a {
-  margin: 0 0.5rem;
-  color: var(--accent);
-  font-weight: bold;
-  text-decoration: none;
-}
-
-footer {
-  text-align: center;
-  padding: 1rem;
-  border-top: 1px solid var(--accent);
-  margin-top: 2rem;
-}
-
-// Theme toggle
-const toggle = document.getElementById("theme-toggle");
-const body = document.body;
-
-toggle.addEventListener("click", () => {
-  const isDark = body.getAttribute("data-theme") === "dark";
-  body.setAttribute("data-theme", isDark ? "light" : "dark");
-  toggle.textContent = isDark ? "🌙" : "☀️";
-});
-
-
